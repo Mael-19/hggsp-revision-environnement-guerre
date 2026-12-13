@@ -25,9 +25,14 @@
   });
 
   // ---------- Flashcards ----------
-  var fcData = (window.FC_DATA = window.FC_DATA || []);
   var deck = document.getElementById("flashcards");
   if (deck) {
+    var initFlashcards = function () {
+    var fcData = window.FC_DATA || [];
+    if (!fcData.length) {
+      deck.innerHTML = "<p>Aucune carte à afficher.</p>";
+      return;
+    }
     var idx = 0;
     var fcMeta = document.getElementById("fc-meta");
     function render() {
@@ -62,6 +67,12 @@
       idx = 0; render();
     });
     render();
+    };
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", initFlashcards);
+    } else {
+      initFlashcards();
+    }
   }
 
   // ---------- Minuteur : analyse (12 min) ou présentation (20 x 20 s) ----------
