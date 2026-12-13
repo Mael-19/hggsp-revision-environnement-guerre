@@ -280,3 +280,10 @@ footer.site {
   text-align: center;
   padding: 1.2rem;
 }
+
+/* Tirage au sort des images */
+.draw-bar { display: flex; align-items: center; gap: .9rem; flex-wrap: wrap; margin: 1.2rem 0; padding: 1rem; }
+.draw-result { font-weight: 700; color: var(--accent); }
+#pk-draw-info { color: var(--muted); font-size: .9rem; }
+.pk.drawn { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+.pk { scroll-margin-top: 1rem; }

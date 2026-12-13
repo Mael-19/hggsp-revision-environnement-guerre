@@ -64,69 +64,92 @@
     render();
   }
 
-  // ---------- Timer Pecha Kucha (20 x 20 s) ----------
+  // ---------- Minuteur : analyse (12 min) ou présentation (20 x 20 s) ----------
   var timer = document.getElementById("pk-timer");
   var clockEl = document.getElementById("pk-clock");
   var labelEl = document.getElementById("pk-label");
   var btnStart = document.getElementById("pk-start");
+  var btnPrep = document.getElementById("pk-prep");
   var btnStop = document.getElementById("pk-stop");
   var btnHide = document.getElementById("pk-hide");
-  var total = 20 * 20; // secondes
+  var PK_TOTAL = 20 * 20;
+  var PREP_TOTAL = 12 * 60;
+  var mode = "pk";
   var elapsed = 0;
   var running = null;
 
+  function total() { return mode === "prep" ? PREP_TOTAL : PK_TOTAL; }
   function fmt(s) {
     var m = Math.floor(s / 60);
     var r = s % 60;
     return (m < 10 ? "0" + m : m) + ":" + (r < 10 ? "0" + r : r);
   }
   function paint() {
-    var left = total - elapsed;
-    clockEl.textContent = fmt(left);
-    var slide = Math.min(20, Math.floor(elapsed / 20) + 1);
+    var left = total() - elapsed;
+    clockEl.textContent = fmt(Math.max(left, 0));
     if (left <= 0) {
       clockEl.className = "clock warn";
-      labelEl.textContent = "Temps écoulé — 20 diapositives passées !";
-    } else {
+      labelEl.textContent = mode === "prep"
+        ? "Temps écoulé — place au tirage au sort !"
+        : "Temps écoulé — 20 étapes passées !";
+    } else if (mode === "prep") {
       clockEl.className = "clock " + (left <= 60 ? "warn" : "go");
-      labelEl.textContent = "Diapositive " + slide + " / 20 — " + (20 - (elapsed % 20)) + " s restantes sur celle-ci";
+      labelEl.textContent = "Analyse de toutes les images — " + fmt(left);
+    } else {
+      var step = Math.min(20, Math.floor(elapsed / 20) + 1);
+      clockEl.className = "clock " + (left <= 60 ? "warn" : "go");
+      labelEl.textContent = "Étape " + step + " / 20 — " + (20 - (elapsed % 20)) + " s restantes sur celle-ci";
     }
+    var showSlide = mode === "pk";
     document.querySelectorAll(".pk .slide").forEach(function (sl) {
-      sl.classList.toggle("current", Number(sl.getAttribute("data-slide")) === slide);
+      var cur = showSlide && Number(sl.getAttribute("data-slide")) === Math.min(20, Math.floor(elapsed / 20) + 1);
+      sl.classList.toggle("current", cur);
     });
   }
   function tick() {
     elapsed += 1;
     paint();
-    if (elapsed >= total) stop();
+    if (elapsed >= total()) stop();
   }
   function start() {
     if (running) return;
     timer.classList.add("on");
     running = setInterval(tick, 1000);
-    btnStart.textContent = "Pause";
+    btnStart.textContent = mode === "prep" ? "Pause (analyse)" : "Pause";
     btnStart.dataset.state = "pause";
   }
   function pause() {
     clearInterval(running); running = null;
-    btnStart.textContent = "Reprendre";
+    btnStart.textContent = mode === "prep" ? "Reprendre l'analyse" : "Reprendre";
     btnStart.dataset.state = "play";
   }
   function stop() {
     clearInterval(running); running = null;
     elapsed = 0; paint();
-    btnStart.textContent = "Démarrer (20 × 20 s)";
+    btnStart.textContent = mode === "prep" ? "L'analyse est prête" : "Présentation (20 × 20 s)";
     btnStart.dataset.state = "play";
+  }
+  function setMode(m, autostart) {
+    mode = m;
+    if (running) { clearInterval(running); running = null; }
+    elapsed = 0;
+    btnStart.dataset.state = "play";
+    if (btnPrep) btnPrep.classList.toggle("active", m === "prep");
+    paint();
+    if (autostart) start();
+    else btnStart.textContent = m === "prep" ? "Lancer l'analyse" : "Présentation (20 × 20 s)";
   }
   if (btnStart) {
     btnStart.addEventListener("click", function () {
       if (running) pause(); else start();
     });
-    btnStop.addEventListener("click", stop);
+    if (btnPrep) btnPrep.addEventListener("click", function () { setMode("prep", true); });
+    btnStop.addEventListener("click", function () { setMode(mode, false); });
     btnHide.addEventListener("click", function () {
       timer.classList.remove("on");
     });
     paint();
+    labelEl.textContent = "Choisissez : Analyse (12 min) ou Présentation (20 × 20 s)";
   }
   document.querySelectorAll("[data-open-timer]").forEach(function (b) {
     b.addEventListener("click", function () {
@@ -134,4 +157,37 @@
       window.scrollTo({ top: document.body.scrollHeight, behavior: "smooth" });
     });
   });
+
+  // ---------- Tirage au sort d'une image (page analyses) ----------
+  var drawBtn = document.getElementById("pk-draw");
+  if (drawBtn) {
+    var cards = Array.prototype.slice.call(document.querySelectorAll(".pk"));
+    var remaining = [];
+    var drawnCard = null;
+    var drawInfo = document.getElementById("pk-draw-info");
+    var drawResult = document.getElementById("pk-draw-result");
+    function refill() {
+      remaining = cards.slice();
+      for (var i = remaining.length - 1; i > 0; i--) {
+        var j = Math.floor(Math.random() * (i + 1));
+        var t = remaining[i]; remaining[i] = remaining[j]; remaining[j] = t;
+      }
+    }
+    function updateInfo() {
+      if (drawInfo) drawInfo.textContent = remaining.length + " image(s) encore dans le tirage sur " + cards.length;
+    }
+    refill();
+    updateInfo();
+    drawBtn.addEventListener("click", function () {
+      if (!remaining.length) refill();
+      var card = remaining.pop();
+      if (drawnCard) drawnCard.classList.remove("drawn");
+      drawnCard = card;
+      card.classList.add("drawn");
+      var title = card.querySelector(".pk-title");
+      if (drawResult) drawResult.textContent = "🎯 Image tirée : " + (title ? title.textContent : "image");
+      updateInfo();
+      card.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+  }
 })();

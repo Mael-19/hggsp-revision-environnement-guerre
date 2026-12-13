@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Fiches d'analyse d'images · Mode Pecha Kucha — HGGSP</title>
+<title>Fiches d'analyse d'images · Tirage au sort — HGGSP</title>
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -12,7 +12,7 @@
     <span class="logo">HGGSP · Révisions</span>
     <nav class="main">
       <a href="index.html">Accueil</a>
-      <a href="methode.html">Méthode Pecha Kucha</a>
+      <a href="methode.html">Méthode &amp; format</a>
       <a href="analyses.html">Fiches d'analyse d'images</a>
       <a href="environnement.html">Thème 1 · Environnement</a>
       <a href="guerre-paix.html">Thème 2 · Guerre &amp; Paix</a>
@@ -23,11 +23,19 @@
 </header>
 
 <main>
-  <span class="kicker">Pecha Kucha · 20 × 20 s = 6 min 40</span>
+  <span class="kicker">≈ 40 images · 12 minutes d'analyse · tirage au sort</span>
   <h1>Les fiches d'analyse d'images</h1>
-  <p>Chaque fiche découpe une image de cours en <b>20 diapositives de 20 secondes</b>. Présente-la à voix haute avec
-  le minuteur : quand il passe à la diapo suivante, tu passes. Les diapos se surlignent en temps réel.</p>
-  <p><button class="btn" data-open-timer>⏱️ Afficher le minuteur</button>
+  <p><b>Le format du cours :</b> un pool d'environ <b>40 images</b>, à dominante <b>guerre et paix</b>.
+  Le jour J, tu as <b>12 minutes pour les analyser toutes</b> (notes rapides) — puis <b>une image est tirée au
+  hasard</b> et c'est parti : tu présentes celle qui est sortie.</p>
+  <p>Chaque fiche ci-dessous décompose une image du pool en <b>20 étapes</b> (présenter, décrire, interpréter,
+  critiquer) : pendant l'analyse de 12 minutes, repère au minimum les étapes 1–3 et une critique pour chaque image.</p>
+  <div class="draw-bar card accent">
+    <button class="btn" id="pk-draw">🎲 Tirer une image au hasard</button>
+    <span class="draw-result" id="pk-draw-result">Prêt à tirer</span>
+    <span id="pk-draw-info"></span>
+  </div>
+  <p><button class="btn" data-open-timer>⏱️ Afficher le minuteur (12 min d'analyse ou présentation)</button>
      <a class="btn ghost" href="methode.html">Rappel de méthode</a></p>
 
   <!-- ============ 1. BIERSTADT ============ -->
@@ -465,7 +473,8 @@
 <div class="timer" id="pk-timer">
   <span class="clock go" id="pk-clock">06:40</span>
   <span class="label" id="pk-label">Prêt</span>
-  <button id="pk-start">Démarrer (20 × 20 s)</button>
+  <button id="pk-start">Présentation (20 × 20 s)</button>
+  <button id="pk-prep">Analyse (12 min)</button>
   <button id="pk-stop">Réinitialiser</button>
   <button id="pk-hide">Masquer</button>
 </div>

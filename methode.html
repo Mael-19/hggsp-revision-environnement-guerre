@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Méthode · Analyse d'image en Pecha Kucha — HGGSP</title>
+<title>Méthode · Analyse d'images et tirage au sort — HGGSP</title>
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -12,7 +12,7 @@
     <span class="logo">HGGSP · Révisions</span>
     <nav class="main">
       <a href="index.html">Accueil</a>
-      <a href="methode.html">Méthode Pecha Kucha</a>
+      <a href="methode.html">Méthode &amp; format</a>
       <a href="analyses.html">Fiches d'analyse d'images</a>
       <a href="environnement.html">Thème 1 · Environnement</a>
       <a href="guerre-paix.html">Thème 2 · Guerre &amp; Paix</a>
@@ -24,13 +24,23 @@
 
 <main>
   <span class="kicker">Méthodologie</span>
-  <h1>Analyser une image en 20 × 20 secondes</h1>
+  <h1>La méthode : 12 minutes pour 40 images, puis le tirage au sort</h1>
 
   <div data-toc></div>
 
+  <h2 id="format">0 · Le format réel de l'exercice</h2>
+  <table>
+    <tr><th>Étape</th><th>Règle</th></tr>
+    <tr><td><b>1 · Le pool d'images</b></td><td>Environ <b>40 images du cours</b>, à dominante <b>guerre et paix</b> : tableaux, photographies, cartes, affiches.</td></tr>
+    <tr><td><b>2 · L'analyse</b></td><td><b>12 minutes pour toutes les analyser</b>, soit ≈ 18 secondes par image : notes rapides — nature, auteur, date, notion clé, une critique.</td></tr>
+    <tr><td><b>3 · Le tirage au sort</b></td><td>Une image est <b>tirée au hasard</b> : impossible de choisir — tout le pool doit être prêt.</td></tr>
+    <tr><td><b>4 · La présentation</b></td><td>Tu présentes l'image tirée en suivant la grille des 20 étapes ci-dessous.</td></tr>
+  </table>
+  <p>Le minuteur du site propose les deux modes : <b>Analyse (12 min)</b> et <b>Présentation (20 × 20 s)</b>.</p>
+
   <h2 id="principes">1 · Les trois temps de l'analyse</h2>
-  <p>Toute image de cours (tableau, photo, carte, schéma, affiche) se traite en trois temps. Au Pecha Kucha,
-  chaque temps se découpe en diapos de 20 secondes.</p>
+  <p>Toute image de cours (tableau, photo, carte, schéma, affiche) se traite en trois temps. Dans les fiches du site,
+  chaque temps se découpe en étapes courtes de 20 secondes.</p>
 
   <table>
     <tr><th>Temps</th><th>Question</th><th>Ce qu'on dit</th></tr>
@@ -51,9 +61,9 @@
     </tr>
   </table>
 
-  <h2 id="decoupage">2 · Le découpage type en 20 diapositives</h2>
+  <h2 id="decoupage">2 · Le découpage type en 20 étapes</h2>
   <table>
-    <tr><th>Diapos</th><th>Contenu</th><th>Exemple de phrase d'ouverture</th></tr>
+    <tr><th>Étapes</th><th>Contenu</th><th>Exemple de phrase d'ouverture</th></tr>
     <tr><td>1</td><td>Sujet + accroche (chiffre, citation, paradoxe)</td><td>« 1872, un tableau fait la fierté d'une nation… »</td></tr>
     <tr><td>2–3</td><td>Présentation : nature, auteur, date, commanditaire</td><td>« Il s'agit d'une huile sur toile de 1868… »</td></tr>
     <tr><td>4–9</td><td>Description par plans, du premier plan à l'arrière-plan</td><td>« Au premier plan, un lac et des cerfs… »</td></tr>
@@ -108,20 +118,21 @@
   <h2 id="checklist">5 · Check-list avant de passer à l'oral</h2>
   <ul>
     <li>Je sais présenter l'image en 3 phrases (nature, auteur, date, commanditaire).</li>
-    <li>Je décris par plans sans m'arrêter : 20 secondes, c'est 2–3 phrases.</li>
+    <li>Je décris par plans sans m'arrêter : une étape, c'est 2–3 phrases.</li>
     <li>J'ai 2 citations d'appui de moins de 15 mots par image.</li>
     <li>J'ai 1 chiffre précis par image (surface, morts, dates).</li>
     <li>Je connais 1 critique (Cronon, biais esthétique, silence de l'image).</li>
     <li>Je sais enchaîner avec « et maintenant… » sans me répéter.</li>
   </ul>
 
-  <p><button class="btn" data-open-timer>⏱️ Entraîne-toi avec le minuteur 20 × 20</button></p>
+  <p><button class="btn" data-open-timer>⏱️ Entraîne-toi : analyse (12 min) ou présentation (20 × 20 s)</button></p>
 </main>
 
 <div class="timer" id="pk-timer">
   <span class="clock go" id="pk-clock">06:40</span>
   <span class="label" id="pk-label">Prêt</span>
-  <button id="pk-start">Démarrer (20 × 20 s)</button>
+  <button id="pk-start">Présentation (20 × 20 s)</button>
+  <button id="pk-prep">Analyse (12 min)</button>
   <button id="pk-stop">Réinitialiser</button>
   <button id="pk-hide">Masquer</button>
 </div>
