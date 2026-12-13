@@ -287,3 +287,7 @@ footer.site {
 #pk-draw-info { color: var(--muted); font-size: .9rem; }
 .pk.drawn { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
 .pk { scroll-margin-top: 1rem; }
+
+/* Images des fiches */
+.pk .pk-img { display: block; max-width: 100%; max-height: 400px; margin: 0 auto .8rem; border: 1px solid var(--border); background: #fff; }
+.img-credit { color: var(--muted); font-size: .82rem; }
